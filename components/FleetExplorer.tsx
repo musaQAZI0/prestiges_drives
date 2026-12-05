@@ -9,9 +9,6 @@ import { sortFleetByModel } from '@/lib/fleet-order';
 import Link from 'next/link';
 import { normalizeFleetCategory } from '@/lib/fleet-filters';
 
-// Temporary editorial picks; replace this list when the owner confirms them.
-const featuredSlugs = ['kia-sportage', 'toyota-lc-200', 'suzuki-alto', 'honda-brv-new-model', 'toyota-yaris', 'suzuki-cultus', 'toyota-revo-new-model', 'toyota-coaster', 'toyota-grand-cabin-224'];
-
 const categories = [
   { id: 'SUV', label: 'SUVs', types: ['SUV'] },
   { id: 'MPV', label: 'MUVs', types: ['MPV'] },
@@ -22,18 +19,18 @@ const categories = [
 ];
 
 export default function FleetExplorer({ vehicles, initialCategory = '', initialSearch = '', city, pickup, dropoff, serviceMode = false }: { vehicles: Vehicle[]; initialCategory?: string; initialSearch?: string; city?: string; pickup?: string; dropoff?: string; serviceMode?: boolean }) {
-  const [category, setCategory] = useState(() => normalizeFleetCategory(initialCategory));
+  const [category, setCategory] = useState(() => normalizeFleetCategory(initialCategory) || 'all');
   const [service, setService] = useState('events');
   const [search, setSearch] = useState(initialSearch);
   const [submittedSearch, setSubmittedSearch] = useState(initialSearch);
   useEffect(() => { setSearch(initialSearch); setSubmittedSearch(initialSearch); }, [initialSearch]);
-  const showingFeatured = !serviceMode && !category;
-  useEffect(() => setCategory(normalizeFleetCategory(initialCategory)), [initialCategory]);
+  const showingFeatured = false;
+  useEffect(() => setCategory(normalizeFleetCategory(initialCategory) || 'all'), [initialCategory]);
   const selectedService = serviceMode ? fleetServices.find(item => item.id === service) : undefined;
   const selectedCategory = categories.find(item => item.id === category);
   const matching = vehicles.filter(vehicle => serviceMode
     ? !selectedService || (selectedService.vehicleSlugs ? selectedService.vehicleSlugs.includes(vehicle.slug) : selectedService.types.includes(vehicle.category))
-    : showingFeatured ? featuredSlugs.includes(vehicle.slug) : category === 'all' || selectedCategory?.types.includes(vehicle.category));
+    : category === 'all' || selectedCategory?.types.includes(vehicle.category));
   const searched = matching.filter(vehicle => vehicle.name.toLowerCase().includes(submittedSearch.trim().toLowerCase()));
   const filtered = serviceMode ? sortFleetByModel(searched) : searched;
   const details = [city && `Pickup: ${city}`, pickup && `From: ${pickup}`, dropoff && `Until: ${dropoff}`].filter(Boolean);
@@ -72,7 +69,6 @@ export default function FleetExplorer({ vehicles, initialCategory = '', initialS
     <section className={`fleetServicePicker ${!serviceMode ? 'fleetCategoryPills' : ''}`} aria-label={serviceMode ? 'Browse by service' : 'Browse by vehicle category'}>
       <span className="eyebrow dark">{serviceMode ? 'Choose your service' : 'Choose your vehicle'}</span>
       <div className="fleetServiceOptions" role="group" aria-label={serviceMode ? 'Service categories' : 'Vehicle categories'}>
-        {!serviceMode && <button type="button" className={`fleetServiceOption ${active === '' ? 'active' : ''}`} aria-pressed={active === ''} onClick={() => select('')}>Featured</button>}
         {options.map(item => <button type="button" key={item.id} className={`fleetServiceOption ${active === item.id ? 'active' : ''}`} aria-pressed={active === item.id} onClick={() => select(item.id)}>{item.label}<span aria-hidden="true"><ArrowIcon direction="up-right" /></span></button>)}
         <button type="button" className={`fleetServiceOption ${active === 'all' ? 'active' : ''}`} aria-pressed={active === 'all'} onClick={() => select('all')}>{serviceMode ? 'All services' : 'All vehicles'}<span aria-hidden="true"><ArrowIcon direction="up-right" /></span></button>
       </div>
