@@ -10,7 +10,7 @@ const existingVehicles: Vehicle[] = [
   { slug: 'lexus-lx-570', name: 'Lexus LX 570', category: 'SUV', image: '', gallery: [] },
   { slug: 'toyota-prado-tx', name: 'Toyota Prado TX', category: 'SUV', image: '', gallery: [] },
   { slug: 'toyota-prado-txl', name: 'Toyota Prado TXL', category: 'SUV', image: '', gallery: [] },
-  { slug: 'toyota-hilux-revo-rocco', name: 'Toyota Hilux Revo Rocco', category: 'Pickup', image: '', gallery: [] },
+  { slug: 'toyota-hilux-revo-rocco', name: 'Toyota Hilux Rocco', category: 'Pickup', image: '', gallery: [] },
   { slug: 'mg-hs', name: 'MG HS', category: 'SUV', image: '', gallery: [] },
   { slug: 'hyundai-tucson', name: 'Hyundai Tucson', category: 'SUV', image: '', gallery: [] },
   { slug: 'lexus-lx-600', name: 'Lexus LX 600', category: 'SUV', image: '', gallery: [] },
