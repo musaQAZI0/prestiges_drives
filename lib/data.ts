@@ -88,7 +88,7 @@ export const vehicles: Vehicle[] = [
   fleetVehicle('hyundai-tucson', 'Hyundai Tucson', 'MPV'),
   { slug: 'honda-civic-11th-gen', name: 'Honda Civic 11th Generation', category: 'Sedan', image: '/assets/optimized/fleet/studio/honda-civic-11-white-v2.webp', gallery: ['/assets/optimized/fleet/studio/honda-civic-11-white-v2.webp'] },
   { slug: 'honda-civic-10th-gen', name: 'Honda Civic X (10th Generation)', category: 'Sedan', image: '/assets/fleet/generated/honda-civic-x-white-reference.png', gallery: ['/assets/fleet/generated/honda-civic-x-white-reference.png'] },
-  { slug: 'toyota-corolla-grande', name: 'Toyota Corolla Grande', category: 'Sedan', image: '/assets/optimized/fleet/studio/toyota-corolla-grande.webp', gallery: ['/assets/optimized/fleet/studio/toyota-corolla-grande.webp'] },
+  { slug: 'toyota-corolla-grande', name: 'Toyota Corolla Grande', category: 'Sedan', image: '/assets/fleet/generated/toyota-corolla-grande-front-dark.png', gallery: ['/assets/fleet/generated/toyota-corolla-grande-front-dark.png'] },
   fleetVehicle('toyota-corolla-altis-16', 'Toyota Corolla Altis 1.6', 'Sedan'),
   fleetVehicle('toyota-yaris', 'Toyota Yaris', 'Sedan'),
   fleetVehicle('toyota-gli', 'Toyota GLI', 'Sedan'),
