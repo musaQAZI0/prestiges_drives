@@ -27,8 +27,23 @@ import Footer from '@/components/Footer';
 import ContactChannels from '@/components/ContactChannels';
 
 export const metadata: Metadata = {
-  title: 'Prestige Drives',
-  description: 'Premium car rental services in Pakistan.',
+  metadataBase: new URL('https://prestigedrives.pk'),
+  title: {
+    default: 'Prestige Drives | Premium Car Rental in Pakistan',
+    template: '%s | Prestige Drives'
+  },
+  description: 'Premium car rental, chauffeur-driven vehicles, airport transfers and private journeys across Pakistan.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: 'https://prestigedrives.pk/',
+    siteName: 'Prestige Drives',
+    title: 'Prestige Drives | Premium Car Rental in Pakistan',
+    description: 'Premium car rental and chauffeur-driven travel across Pakistan.',
+    images: [{ url: '/assets/optimized/heroes/home-hero.webp', width: 1920, height: 1080, alt: 'Prestige Drives premium vehicle service' }]
+  },
+  twitter: { card: 'summary_large_image', title: 'Prestige Drives | Premium Car Rental in Pakistan', description: 'Premium car rental and chauffeur-driven travel across Pakistan.', images: ['/assets/optimized/heroes/home-hero.webp'] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   icons: {
     icon: [
       { url: '/prestige-icon-red-32.png?v=2', type: 'image/png', sizes: '32x32' },
@@ -41,6 +56,16 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AutoRental',
+    name: 'Prestige Drives',
+    url: 'https://prestigedrives.pk',
+    logo: 'https://prestigedrives.pk/assets/optimized/logo/prestige-drives-logo-header.webp',
+    description: 'Premium car rental and chauffeur-driven travel across Pakistan.',
+    areaServed: 'Pakistan',
+    serviceType: ['Car rental', 'Chauffeur service', 'Airport transfers', 'Private journeys']
+  };
   return (
     <html lang="en">
       <head>
@@ -48,6 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <a className="skipLink" href="#main-content">Skip to content</a>
         <Header />
         <main id="main-content">{children}</main>
