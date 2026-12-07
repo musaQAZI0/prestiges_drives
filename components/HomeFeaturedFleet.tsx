@@ -4,7 +4,7 @@ import Link from 'next/link';
 import VehicleCard from './VehicleCard';
 import { vehicles } from '@/lib/data';
 
-const picks = ['lexus-lx-600', 'toyota-lc-200', 'honda-brv-new-model', 'toyota-corolla-grande', 'suzuki-alto']
+const picks = ['lexus-lx-600', 'toyota-lc-200', 'honda-civic-11th-gen', 'toyota-corolla-grande', 'suzuki-alto']
   .flatMap(slug => vehicles.filter(vehicle => vehicle.slug === slug));
 
 export default function HomeFeaturedFleet() {
