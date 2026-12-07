@@ -97,7 +97,7 @@ export const vehicles: Vehicle[] = [
   fleetVehicle('suzuki-wagon-r', 'Suzuki Wagon R', 'Hatchback'),
   fleetVehicle('suzuki-alto-japanese', 'Suzuki Alto (Japanese)', 'Hatchback'),
   fleetVehicle('suzuki-alto', 'Suzuki Alto (Pakistani)', 'Hatchback'),
-  fleetVehicle('toyota-coaster', 'Toyota Coaster', 'Bus', 'toyota-coaster-5c-saloon'),
+  fleetVehicle('toyota-coaster', 'Toyota Coaster 5C Saloon', 'Bus', 'toyota-coaster-5c-saloon'),
   fleetVehicle('toyota-hiace-standard-roof', 'Toyota Hiace Standard Roof', 'Van'),
   fleetVehicle('toyota-hiace-high-roof', 'Toyota Hiace High Roof', 'Van'),
   fleetVehicle('toyota-grand-cabin-224', 'Toyota Hiace Grand Cabin', 'Van'),
