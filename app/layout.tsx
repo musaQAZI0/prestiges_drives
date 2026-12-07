@@ -21,6 +21,7 @@ import './badges.css';
 import './hero-realism.css';
 import './vehicle-detail.css';
 import './silver-red-black.css';
+import './contact-ui.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactChannels from '@/components/ContactChannels';
