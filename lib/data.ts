@@ -80,7 +80,7 @@ export const vehicles: Vehicle[] = [
   fleetVehicle('toyota-fortuner-sigma', 'Toyota Fortuner Sigma', 'SUV'),
   fleetVehicle('toyota-hilux-revo-rocco', 'Toyota Hilux Roco', 'SUV'),
   fleetVehicle('toyota-revo-new-model', 'Toyota Hilux Revo', 'SUV'),
-  { slug: 'honda-brv-new-model', name: 'Honda RX', category: 'MPV', image: '/assets/fleet/generated/honda-rx-reference.png', gallery: ['/assets/fleet/generated/honda-rx-reference.png'] },
+  { slug: 'honda-brv-new-model', name: 'Honda BR-V', category: 'MPV', image: '/assets/fleet/generated/honda-rx-reference.png', gallery: ['/assets/fleet/generated/honda-rx-reference.png'] },
   { slug: 'kia-sportage', name: 'Kia Sportage', category: 'MPV', image: '/assets/optimized/fleet/studio/kia-sportage.webp', gallery: ['/assets/optimized/fleet/studio/kia-sportage.webp'] },
   fleetVehicle('mg-hs-hybrid', 'MG HS Hybrid', 'MPV'),
   fleetVehicle('mg-hs', 'MG HS', 'MPV'),
