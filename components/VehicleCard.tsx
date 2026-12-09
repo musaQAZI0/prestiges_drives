@@ -21,7 +21,7 @@ export default function VehicleCard({ vehicle, enquiryQuery = '' }: { vehicle: V
       <p className="vehicleCardSummary">{rateLabel(vehicle)}{vehicle.referenceRate && <small className="referenceRateNote">Reference rate ? final quote confirmed for your trip</small>}</p>
       <div className="cardActions">
         <Link href={detailHref} className="vehicleDetailsLink">View Details <span aria-hidden="true"><ArrowIcon direction="up-right" /></span></Link>
-        <Link href={contactHref} className="vehicleEnquiryLink">Get a Quote <span aria-hidden="true"><ArrowIcon /></span></Link>
+      <Link href={contactHref} className="vehicleEnquiryLink" data-meta-event="Lead">Get a Quote <span aria-hidden="true"><ArrowIcon /></span></Link>
       </div>
     </div>
   </article>;

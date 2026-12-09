@@ -25,6 +25,7 @@ import './contact-ui.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactChannels from '@/components/ContactChannels';
+import MetaPixel from '@/components/MetaPixel';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://prestigedrives.pk'),
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body>
+        <MetaPixel />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <a className="skipLink" href="#main-content">Skip to content</a>
         <Header />
